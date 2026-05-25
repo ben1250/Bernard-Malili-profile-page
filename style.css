@@ -1,0 +1,881 @@
+/* ============================================
+   RESET AND BASE STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   CSS CUSTOM PROPERTIES (VARIABLES)
+   Professional dark theme with blue accent
+   WCAG AA compliant contrast ratios
+   ============================================ */
+:root {
+    --bg-deep: #111827;
+    --bg-card: #1a2233;
+    --bg-card-hover: #1f2a3d;
+    --border: #2a3a52;
+    --border-glow: #4fa3e044;
+    --accent: #60a5fa;
+    --accent-dim: #60a5fa18;
+    --accent-mid: #3b82f6;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --prompt: #7dd3fc;
+    --shadow-card: 0 4px 32px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 28px rgba(96, 165, 250, 0.1);
+}
+
+/* ============================================
+   BODY STYLES
+   Base typography and background
+   ============================================ */
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ============================================
+   BACKGROUND GRID PATTERN
+   Subtle grid overlay for depth
+   ============================================ */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(var(--accent-dim) 1px, transparent 1px),
+        linear-gradient(90deg, var(--accent-dim) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================================
+   RADIAL GLOW EFFECT
+   Ambient lighting effect at top center
+   ============================================ */
+body::after {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(79, 163, 224, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================================
+   MAIN CONTAINER
+   Centers content with max width
+   ============================================ */
+.container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   SECTION BASE STYLES
+   Card layout with scroll-triggered animations
+   ============================================ */
+section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 32px;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-card);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Hover effect for sections */
+section:hover {
+    background: var(--bg-card-hover);
+}
+
+/* Section visible state (triggered by Intersection Observer) */
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   SECTION TITLES
+   Bold uppercase headings
+   ============================================ */
+.section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+}
+
+/* ============================================
+   HERO SECTION
+   Main profile header with animated background
+   ============================================ */
+.hero {
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated gradient mesh background for hero */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(79, 163, 224, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(59, 143, 201, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(79, 163, 224, 0.08) 0%, transparent 40%);
+    animation: meshMove 15s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Mesh movement animation keyframes */
+@keyframes meshMove {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(2%, 2%) rotate(1deg);
+    }
+    50% {
+        transform: translate(0, 4%) rotate(0deg);
+    }
+    75% {
+        transform: translate(-2%, 2%) rotate(-1deg);
+    }
+}
+
+/* Profile section layout */
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Profile photo upload label */
+.profile-upload {
+    cursor: pointer;
+    position: relative;
+    display: block;
+}
+
+/* Hide file input */
+.profile-upload input[type="file"] {
+    display: none;
+}
+
+/* Profile photo circle */
+.profile-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(79, 163, 224, 0.1), rgba(79, 163, 224, 0.05));
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Profile circle hover effect */
+.profile-circle:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-glow);
+}
+
+/* Profile placeholder content */
+.profile-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+}
+
+/* Uploaded profile image (hidden by default) */
+.profile-image {
+    display: none;
+}
+
+/* Camera icon styling */
+.camera-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+/* Upload hint text */
+.upload-hint {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Online status pulse dot */
+.pulse-dot {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+/* Pulse animation keyframes */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(79, 163, 224, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(79, 163, 224, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(79, 163, 224, 0);
+    }
+}
+
+/* Hero content area */
+.hero-content {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+/* Terminal-style prompt */
+.terminal-prompt {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--prompt);
+    margin-bottom: 12px;
+}
+
+/* Main name heading with responsive clamp */
+.name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(48px, 5vw, 72px);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+/* Gradient text effect on surname */
+.name .accent {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-mid) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Badge row layout */
+.badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+/* Individual badge styling */
+.badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Badge separator dot */
+.separator {
+    color: var(--accent);
+    font-size: 1rem;
+}
+
+/* Profile tagline */
+.tagline {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* ============================================
+   ABOUT SECTION
+   Personal bio and introduction
+   ============================================ */
+.about-content p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+/* ============================================
+   SKILLS SECTION
+   Skill tags with hover effects
+   ============================================ */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Individual skill tag styling */
+.skill-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    padding: 8px 16px;
+    background: rgba(79, 163, 224, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+/* Skill tag hover effect */
+.skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(79, 163, 224, 0.1);
+}
+
+/* ============================================
+   ROADMAP SECTION
+   Career timeline with status indicators
+   ============================================ */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+/* Timeline vertical line */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), rgba(79, 163, 224, 0.2));
+}
+
+/* Individual timeline item */
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+/* Remove margin from last timeline item */
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Timeline node (circle) */
+.timeline-node {
+    position: absolute;
+    left: -30px;
+    top: 8px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg-deep);
+    border: 2px solid var(--accent);
+    z-index: 1;
+}
+
+/* Current stage node styling */
+.timeline-item.current .timeline-node {
+    background: var(--accent);
+    animation: nodePulse 2s infinite;
+}
+
+/* Node pulse animation keyframes */
+@keyframes nodePulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(79, 163, 224, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(79, 163, 224, 0.3);
+    }
+}
+
+/* Next stage node styling */
+.timeline-item.next .timeline-node {
+    border-color: var(--accent);
+    background: var(--bg-deep);
+}
+
+/* Planned stage node styling */
+.timeline-item.planned .timeline-node {
+    border-color: var(--accent);
+    background: var(--bg-deep);
+    opacity: 0.5;
+}
+
+/* Timeline content card */
+.timeline-content {
+    background: rgba(79, 163, 224, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+/* Planned stage content opacity */
+.timeline-item.planned .timeline-content {
+    opacity: 0.5;
+}
+
+/* Stage header layout */
+.stage-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+/* Stage number styling */
+.stage-number {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Stage title styling */
+.stage-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    letter-spacing: 0.01em;
+}
+
+/* Status badge base styling */
+.status-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Current status badge */
+.status-badge.current {
+    background: var(--accent);
+    color: var(--bg-deep);
+}
+
+/* Next status badge */
+.status-badge.next {
+    background: rgba(79, 163, 224, 0.15);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+/* Planned status badge */
+.status-badge.planned {
+    background: rgba(79, 163, 224, 0.05);
+    color: var(--text-muted);
+    border: 1px solid rgba(79, 163, 224, 0.2);
+}
+
+/* Target status badge */
+.status-badge.target {
+    background: rgba(79, 163, 224, 0.2);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+/* Stage items list */
+.stage-items {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* Individual stage item */
+.stage-items li {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+}
+
+/* Stage item bullet point */
+.stage-items li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+/* ============================================
+   CONNECT SECTION
+   Social links and contact information
+   ============================================ */
+.connect-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Individual connect link item */
+.connect-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: rgba(79, 163, 224, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Connect item hover effect */
+.connect-item:hover {
+    transform: translateX(8px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-glow);
+}
+
+/* Arrow icon color on hover */
+.connect-item:hover .arrow-icon {
+    color: var(--accent);
+}
+
+/* Connect icon styling */
+.connect-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+/* Connect label styling */
+.connect-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+/* Connect value styling */
+.connect-value {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    flex: 1;
+}
+
+/* Arrow icon styling */
+.arrow-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+    flex-shrink: 0;
+}
+
+/* ============================================
+   FOOTER
+   Copyright and credits
+   ============================================ */
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease-out 0.6s forwards;
+}
+
+/* Footer main line */
+.footer-line {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+/* Footer subline */
+.footer-subline {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   Mobile-first approach with breakpoints
+   ============================================ */
+/* Mobile - 375px and below */
+@media (max-width: 375px) {
+    .container {
+        padding: 20px 12px;
+    }
+
+    section {
+        padding: 24px 16px;
+        margin-bottom: 20px;
+    }
+
+    .hero {
+        padding: 32px 16px;
+    }
+
+    .profile-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .profile-circle {
+        width: 90px;
+        height: 90px;
+    }
+
+    .name {
+        font-size: clamp(36px, 8vw, 48px);
+    }
+
+    .badge-row {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .section-title {
+        font-size: 1.25rem;
+    }
+
+    .skill-tag {
+        font-size: 0.75rem;
+        padding: 6px 12px;
+    }
+
+    .connect-item {
+        padding: 14px 16px;
+        min-height: 48px;
+    }
+
+    .stage-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .timeline {
+        padding-left: 20px;
+    }
+
+    .timeline::before {
+        left: 5px;
+    }
+
+    .timeline-node {
+        left: -20px;
+        width: 14px;
+        height: 14px;
+    }
+
+    .footer {
+        padding: 20px 12px;
+    }
+}
+
+/* Tablet - 768px and below */
+@media (max-width: 768px) {
+    .container {
+        padding: 24px 16px;
+    }
+
+    section {
+        padding: 32px 24px;
+        margin-bottom: 24px;
+    }
+
+    .hero {
+        padding: 40px 24px;
+    }
+
+    .profile-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 24px;
+    }
+
+    .profile-circle {
+        width: 100px;
+        height: 100px;
+    }
+
+    .name {
+        font-size: clamp(40px, 6vw, 56px);
+    }
+
+    .badge-row {
+        justify-content: center;
+    }
+
+    .section-title {
+        font-size: 1.35rem;
+    }
+
+    .skill-tag {
+        font-size: 0.8rem;
+        padding: 7px 14px;
+    }
+
+    .connect-item {
+        padding: 16px 20px;
+        min-height: 48px;
+    }
+
+    .stage-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .timeline {
+        padding-left: 25px;
+    }
+
+    .timeline::before {
+        left: 6px;
+    }
+
+    .timeline-node {
+        left: -25px;
+    }
+
+    .footer {
+        padding: 24px 16px;
+    }
+}
+
+/* Desktop - 1280px and below */
+@media (max-width: 1280px) {
+    .container {
+        max-width: 680px;
+        padding: 32px 20px;
+    }
+
+    section {
+        padding: 36px 32px;
+        margin-bottom: 28px;
+    }
+
+    .hero {
+        padding: 44px 32px;
+    }
+
+    .profile-section {
+        gap: 28px;
+    }
+
+    .name {
+        font-size: clamp(44px, 5.5vw, 64px);
+    }
+}
+
+/* ============================================
+   OVERFLOW PREVENTION
+   Ensures no horizontal scroll
+   ============================================ */
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+* {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   BACK TO TOP BUTTON
+   Floating button with scroll visibility
+   ============================================ */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 4px 16px rgba(79, 163, 224, 0.3);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--accent-mid);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(79, 163, 224, 0.5);
+}
+
+.back-to-top svg {
+    width: 24px;
+    height: 24px;
+    color: var(--bg-deep);
+    stroke-width: 2.5;
+}
